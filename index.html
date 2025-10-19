@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;600&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="img/flowers.png" type="image/x-icon">
+    <title>Para mi linda Enfermera</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #000000 0%, #1a001a 30%, #330033 70%, #000000 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+            color: #fff;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Efectos de fondo con colores rojo y morado */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(139, 0, 0, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(128, 0, 128, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(75, 0, 130, 0.3) 0%, transparent 50%);
+            animation: float 8s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+
+        .container {
+            text-align: center;
+            padding: 2rem;
+            max-width: 800px;
+            z-index: 1;
+        }
+
+        .greetings {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .greetings span {
+            display: inline-block;
+            font-size: 4.5rem;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            margin: 0 8px;
+            color: #fff;
+            animation: glow 2s ease-in-out infinite alternate;
+            animation-delay: calc(var(--i) * 0.1s);
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #fff, 0 0 20px #ff0000, 0 0 30px #ff0000, 0 0 40px #8b0000;
+            }
+            to {
+                text-shadow: 0 0 15px #fff, 0 0 25px #ff4d4d, 0 0 35px #ff4d4d, 0 0 45px #b30000;
+            }
+        }
+
+        .description {
+            margin: 2.5rem 0;
+            position: relative;
+        }
+
+        .description span {
+            font-size: 1.8rem;
+            font-family: 'Dancing Script', cursive;
+            color: #e6e6fa;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            letter-spacing: 2px;
+            animation: fadeInUp 1.5s ease-out;
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, rgba(128, 0, 128, 0.2) 0%, rgba(139, 0, 0, 0.15) 100%);
+            border-radius: 15px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(128, 0, 128, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .button {
+            margin-top: 3rem;
+            animation: fadeInUp 2s ease-out;
+        }
+
+        .botones {
+            background: linear-gradient(135deg, #8b0000 0%, #4b0082 50%, #8b0000 100%);
+            border: none;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .botones::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+
+        .botones:hover::before {
+            left: 100%;
+        }
+
+        .botones:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(139, 0, 0, 0.7), 0 0 20px rgba(128, 0, 128, 0.4);
+            background: linear-gradient(135deg, #4b0082 0%, #8b0000 50%, #4b0082 100%);
+        }
+
+        .botones a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 1.3rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 2;
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.15;
+            animation: floatElement 10s ease-in-out infinite;
+            color: #8b0000;
+        }
+
+        .floating-element:nth-child(even) {
+            color: #4b0082;
+        }
+
+        .floating-element:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .floating-element:nth-child(2) { top: 20%; right: 15%; animation-delay: 2s; }
+        .floating-element:nth-child(3) { bottom: 30%; left: 20%; animation-delay: 4s; }
+        .floating-element:nth-child(4) { bottom: 15%; right: 25%; animation-delay: 6s; }
+        .floating-element:nth-child(5) { top: 40%; left: 30%; animation-delay: 8s; }
+
+        @keyframes floatElement {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg) scale(1);
+                opacity: 0.1;
+            }
+            50% { 
+                transform: translateY(-40px) rotate(180deg) scale(1.2);
+                opacity: 0.3;
+            }
+        }
+
+        .decoration {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 2px solid rgba(139, 0, 0, 0.4);
+            border-radius: 50%;
+            animation: rotate 25s linear infinite;
+            z-index: -1;
+        }
+
+        .decoration:nth-child(1) {
+            top: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            border-color: rgba(139, 0, 0, 0.3);
+        }
+
+        .decoration:nth-child(2) {
+            bottom: -150px;
+            right: -150px;
+            width: 400px;
+            height: 400px;
+            border-color: rgba(75, 0, 130, 0.3);
+            animation-direction: reverse;
+        }
+
+        .decoration:nth-child(3) {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 500px;
+            border-color: rgba(128, 0, 128, 0.2);
+            animation-duration: 30s;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pulse {
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .greetings span {
+                font-size: 3rem;
+                margin: 0 4px;
+            }
+            
+            .description span {
+                font-size: 1.4rem;
+                padding: 0.8rem 1.5rem;
+            }
+            
+            .botones {
+                padding: 1rem 2rem;
+            }
+            
+            .botones a {
+                font-size: 1.1rem;
+            }
+
+            .decoration:nth-child(3) {
+                width: 300px;
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .greetings span {
+                font-size: 2.2rem;
+                margin: 0 2px;
+            }
+            
+            .description span {
+                font-size: 1.2rem;
+                padding: 0.6rem 1rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+
+            .decoration {
+                display: none;
+            }
+            
+            .decoration:nth-child(3) {
+                display: block;
+                width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Elementos decorativos flotantes -->
+    <div class="floating-elements">
+        <div class="floating-element">✿</div>
+        <div class="floating-element">❀</div>
+        <div class="floating-element">✾</div>
+        <div class="floating-element">❁</div>
+        <div class="floating-element">✽</div>
+    </div>
+
+    <div class="decoration"></div>
+    <div class="decoration"></div>
+    <div class="decoration"></div>
+
+    <div class="container">
+        <div class="greetings">
+            <span style="--i: 0">H</span>
+            <span style="--i: 1">o</span>
+            <span style="--i: 2">l</span>
+            <span style="--i: 3">a</span>
+            <span style="--i: 4">❤️</span>
+            <span style="--i: 5">!</span>
+        </div>
+        
+        <div class="description pulse">
+            <span>ESTE DETALLE ES PARA TI</span>
+        </div>
+        
+        <div class="button">
+            <button class="botones">
+                <a href="flower.html">DESCUBRE TU SORPRESA</a>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Efecto adicional de partículas
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.floating-elements');
+            const symbols = ['•', '✧', '✦', '♡', '♥', '✿', '❀'];
+            
+            // Crear más elementos flotantes
+            for (let i = 0; i < 12; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.style.left = Math.random() * 100 + '%';
+                element.style.top = Math.random() * 100 + '%';
+                element.style.animationDelay = Math.random() * 10 + 's';
+                element.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                element.style.opacity = Math.random() * 0.2 + 0.1;
+                element.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                container.appendChild(element);
+            }
+
+            // Efecto de brillo intermitente en el texto de descripción
+            const description = document.querySelector('.description span');
+            setInterval(() => {
+                description.style.textShadow = `2px 2px 8px rgba(0, 0, 0, 0.8), 0 0 20px ${
+                    Math.random() > 0.5 ? 'rgba(139, 0, 0, 0.6)' : 'rgba(128, 0, 128, 0.6)'
+                }`;
+            }, 2000);
+        });
+    </script>
+</body>
+
+</html>
